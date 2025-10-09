@@ -1,0 +1,56 @@
+@import "swiper/css/navigation";
+@import "swiper/css/pagination";
+
+
+.bestsellerSwipper .mySwiper{
+   width: 100%;   /* пусть занимает всю ширину родителя */
+  max-width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.bestsellerSwipper .mySwiper .swiper-wrapper{
+  max-height: 80px;
+  /* width: 100%;  */
+}
+
+.bestsellerSwipper .mySwiper .swiper-slide {
+  text-align: center;
+  font-size: 18px;
+  background: #ffffff;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.bestsellerSwipper .mySwiper .swiper-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.bestsellerSwipper .bestsellers-prev,
+.bestsellerSwipper .bestsellers-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: white;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 30;
+}
+
+.bestsellerSwipper .bestsellers-next {
+  right: -25px;
+}
+
+.bestsellerSwipper .bestsellers-prev {
+  left: -25px;
+}
