@@ -66,3 +66,12 @@ Server response interfeyslari, domen modellar (User, Product) shu yerga.
 Yordamchi funksiyalar: cn (className birlashtirish), date, number, string util-lar.
 
 Yon ta’sirsiz, sof funksiyalar bo‘lishi tavsiya etiladi.
+
+
+
+<!-- installed -- (ornatib olingan kutubhonalar) -->
+## npm i react-router-dom
+## npm install tailwindcss @tailwindcss/vite
+
+
+# Qolgan installarni ozingiz qilishingiz kerak va ehtyot bolib qaysi kutubhonani install qilsangin guruhdoshlarni habardor qilib qoying githubda conflick chiqmasligi uchun #
