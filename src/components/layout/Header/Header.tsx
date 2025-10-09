@@ -1,0 +1,84 @@
+import { Link } from "react-router-dom";
+import NavbarTop from "./NavbarTop";
+import Logo from "../../../assets/icons/logo.svg";
+import PresentIcon from "../../../assets/icons/presentIcon.svg";
+import ProfileIcon from "../../../assets/icons/profileIcon.svg";
+import GraphIcon from "../../../assets/icons/graphIcon.svg";
+import SavedIcon from "../../../assets/icons/savedIcon.svg";
+import CartIcon from "../../../assets/icons/cartIcon.svg";
+import CatalogMenu from "../../../pages/home/components/CatalogMenu/CatalogMenu";
+import { useState } from "react";
+import CatalogButton from "./CatalogButton";
+import SearchBar from "./SearchBar";
+
+const menuItems = [
+  { icon: PresentIcon, alt: "PresentIcon", label: "Все акции" },
+  { icon: ProfileIcon, alt: "ProfileIcon", label: "Войти" },
+  { icon: GraphIcon, alt: "GraphIcon", label: "Сравнение" },
+  { icon: SavedIcon, alt: "SavedIcon", label: "Избранное", count: 3 },
+  { icon: CartIcon, alt: "CartIcon", label: "Корзина", count: 5 },
+];
+
+function Header() {
+  const [isCatalogOpen, setIsCatalogOpen] = useState(false);
+
+  return (
+    <header>
+      <NavbarTop />
+      <div className="container">
+        <nav className="flex justify-between py-7 flex-wrap xl:flex-nowrap">
+          <div className="min-w-[215px] max-h-[54px] mr-2">
+            <Link to={"/"}>
+              <img className="w-full" src={Logo} alt="logo" />
+            </Link>
+          </div>
+
+          <CatalogButton
+            onClick={() => setIsCatalogOpen(!isCatalogOpen)}
+            isActive={isCatalogOpen}
+          />
+          <SearchBar />
+
+          <ul className="flex items-center gap-7 md:gap-7">
+            {menuItems.map((item, i) => (
+              <li key={i}>
+                <Link
+                  to={""}
+                  className="flex flex-col items-center cursor-pointer"
+                >
+                  <div className="relative">
+                    <img src={item.icon} alt={item.alt} />
+                    {item.count !== undefined && item.count > 0 && (
+                      <sup className="absolute -top-3 -right-3 bg-red-500 text-white text-[10px] font-semibold rounded-full w-5 h-5 flex items-center justify-center">
+                        {item.count}
+                      </sup>
+                    )}
+                  </div>
+                  <span className="hidden md:flex text-tx-gray-light text-[14px] pt-2 md:whitespace-nowrap">
+                    {item.label}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <div className="flex justify-between xl:hidden mt-[15px] w-full">
+            <CatalogButton
+              isMobile={true}
+              isActive={isCatalogOpen}
+              onClick={() => setIsCatalogOpen(!isCatalogOpen)}
+            />
+            <SearchBar isMobile={true} />
+          </div>
+        </nav>
+
+        <CatalogMenu
+          isOpen={isCatalogOpen}
+          onClose={() => setIsCatalogOpen(false)}
+        />
+      </div>
+    </header>
+  );
+}
+
+export default Header;
