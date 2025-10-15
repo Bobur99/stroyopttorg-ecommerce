@@ -19,7 +19,6 @@ import DiscountImg3 from "../../assets/images/discount-3.svg";
 import DiscountImg4 from "../../assets/images/discount-4.svg";
 import Bestsellers from "./components/Bestsellers/Bestsellers";
 import BrandsSlider from "./components/BrandsSlider/BrandsSlider";
-import Bestoffers from "./components/Bestoffers /Bestoffers";
 import AboutCompanyImg from "@/assets/images/about_company.svg";
 import BannerButtonLink from "@/components/ui/BannerButtonLink";
 import LastNews from "./components/LastNews/LastNews";
@@ -90,9 +89,6 @@ function Home() {
           <h2 className="text-3xl font-bold mb-[40px] text-[#2C333D]">Популярные бренды</h2>
           <BrandsSlider />
         </div>
-      </div>
-      <div className="container max-w-[1620]">
-        <Bestoffers />
       </div>
       <div
         className="h-[566px]"
