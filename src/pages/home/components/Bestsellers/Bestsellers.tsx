@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Heart, BarChart2, ShoppingCart } from "lucide-react";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
@@ -14,8 +13,7 @@ import type { Product } from "@/types/home";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
-
-
+import "@/pages/home/components/Bestsellers/Bestsellers.css";
 
 const products: Product[] = [
   {
@@ -54,6 +52,16 @@ const products: Product[] = [
     oldPrice: 15999,
     discount: 12,
     image: Toilet,
+    isHit: true,
+  },
+  {
+    id: 5,
+    category: "home",
+    title: "Клей для напольных покрытий Porret",
+    price: 12789,
+    oldPrice: 15999,
+    discount: 12,
+    image: Adhesive,
     isHit: true,
   },
   {
@@ -118,101 +126,157 @@ export default function Bestsellers() {
       </ToggleGroup>
 
       {/* Товары */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-5">
-        {filteredProducts.map((product) => (
-          <Card
-            key={product.id}
-            className="p-4 relative flex flex-col justify-between"
-          >
-            {/* Бейдж ХИТ */}
-            {product.isHit && (
-              <Badge className="absolute top-3 left-3 border-1 border-orange-500 text-orange-500 bg-transparent">
-                ХИТ
-              </Badge>
-            )}
-
-            <img
-              src={product.image}
-              alt={product.title}
-              className="h-36 object-contain mx-auto mb-3"
-            />
-
-            <div>
-              <span className="font-normal text-[13px] text-[#A8ADB2] inline-block mb-3">Артикул: XJ89YHGO</span>
-              <h3 className="text-sm font-medium mb-3 line-clamp-2">
-                {product.title}
-              </h3>
-            </div>
-
-            {/* Цена */}
-            <div className="mb-3 flex items-center">
-              {product.oldPrice && (
-                <span className="font-normal text-[15px] text-gray-400 line-through mr-2">
-                  {product.oldPrice.toLocaleString()} ₽
-                </span>
+      {false && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-5">
+          {filteredProducts.map((product) => (
+            <Card
+              key={product.id}
+              className="p-4 relative flex flex-col justify-between"
+            >
+              {/* Бейдж ХИТ */}
+              {product.isHit && (
+                <Badge className="absolute top-3 left-3 border-1 border-orange-500 text-orange-500 bg-transparent">
+                  ХИТ
+                </Badge>
               )}
-              <span className="text-lg font-medium text-[20px] text-blue-900">
-                {product.price.toLocaleString()} ₽
-              </span>
-              {product.discount && (
-                <span className="inline-block rounded-[4px] text-white px-[5px]  py-[8px] ml-2 bg-[#1B9665] font-bold text-[11px]">
-                  -{product.discount}%
+
+              <img
+                src={product.image}
+                alt={product.title}
+                className="h-36 object-contain mx-auto mb-3"
+              />
+
+              <div>
+                <span className="font-normal text-[13px] text-[#A8ADB2] inline-block mb-3">
+                  Артикул: XJ89YHGO
                 </span>
-              )}
-            </div>
+                <h3 className="text-sm font-medium mb-3 line-clamp-2">
+                  {product.title}
+                </h3>
+              </div>
 
-            {/* Кнопки */}
-            <div className="flex items-center gap-2">
-              <Button className="flex-1 bg-blue-dark hover:bg-blue-500">
-                <ShoppingCart className="w-4 h-4 mr-2" />
-                Купить
-              </Button>
-              <Button variant="outline" size="icon">
-                <Heart className="w-4 h-4" />
-              </Button>
-              <Button variant="outline" size="icon">
-                <BarChart2 className="w-4 h-4" />
-              </Button>
-            </div>
-          </Card>
-        ))}
-      </div>
+              {/* Цена */}
+              <div className="mb-3 flex items-center">
+                {product.oldPrice && (
+                  <span className="font-normal text-[15px] text-gray-400 line-through mr-2">
+                    {product.oldPrice.toLocaleString()} ₽
+                  </span>
+                )}
+                <span className="text-lg font-medium text-[20px] text-blue-900">
+                  {product.price.toLocaleString()} ₽
+                </span>
+                {product.discount && (
+                  <span className="inline-block rounded-[4px] text-white px-[5px]  py-[8px] ml-2 bg-[#1B9665] font-bold text-[11px]">
+                    -{product.discount}%
+                  </span>
+                )}
+              </div>
 
-       <div className="bestsellerSwipper relative">
-      {/* Кнопки навигации */}
-      <div className="bestsellers-prev">
-        <FiChevronLeft className="text-[#2C333D] text-2xl" />
-      </div>
-      <div className="bestsellers-next">
-        <FiChevronRight className="text-[#2C333D] text-2xl" />
-      </div>
+              {/* Кнопки */}
+              <div className="flex items-center gap-2">
+                <Button className="flex-1 bg-blue-dark hover:bg-blue-500">
+                  <ShoppingCart className="w-4 h-4 mr-2" />
+                  Купить
+                </Button>
+                <Button variant="outline" size="icon">
+                  <Heart className="w-4 h-4" />
+                </Button>
+                <Button variant="outline" size="icon">
+                  <BarChart2 className="w-4 h-4" />
+                </Button>
+              </div>
+            </Card>
+          ))}
+        </div>
+      )}
 
-      <Swiper
-        slidesPerView={2}
-        spaceBetween={10}
-        loop={true}
-        navigation={{
-          nextEl: ".bestsellers-next",
-          prevEl: ".bestsellers-prev",
-        }}
-        breakpoints={{
-          320: { slidesPerView: 2, spaceBetween: 10 },
-          640: { slidesPerView: 3, spaceBetween: 20 },
-          1024: { slidesPerView: 5, spaceBetween: 30 },
-          1280: { slidesPerView: 7, spaceBetween: 30 },
-        }}
-        modules={[Navigation]}
-        className="mySwiper"
-      >
-        {products.map((product) => (
-          <SwiperSlide key={product.id}>
-            <div className="bestsellers-slide">
-              test
-            </div>
-          </SwiperSlide>
-        ))}
-      </Swiper>
-    </div>
+      <div className="BSRSwipper relative">
+        {/* Кнопки навигации */}
+        <div className="sellers-prev h-[30px] w-[30px] left-[-15px] md:h-[30px] md:w-[30px] md:left-[-15px] xl:h-[40px] xl:w-[40px] xl:left-[-20px]">
+          <FiChevronLeft className="text-[#2C333D] text-2xl" />
+        </div>
+        <div className="sellers-next h-[30px] w-[30px] right-[-15px] md:h-[30px] md:w-[30px] md:right-[-15px] xl:h-[40px] xl:w-[40px] xl:right-[-20px]">
+          <FiChevronRight className="text-[#2C333D] text-2xl" />
+        </div>
+
+        <Swiper
+          slidesPerView={2}
+          spaceBetween={30}
+          loop={true}
+          navigation={{
+            nextEl: ".sellers-next",
+            prevEl: ".sellers-prev",
+          }}
+          breakpoints={{
+            320: { slidesPerView: 1, spaceBetween: 10 },
+            640: { slidesPerView: 2, spaceBetween: 20 },
+            1024: { slidesPerView: 3, spaceBetween: 25 },
+            1280: { slidesPerView: 5, spaceBetween: 30 },
+          }}
+          modules={[Navigation]}
+          className="mySwiper"
+        >
+          {filteredProducts.map((product) => (
+            <SwiperSlide key={product.id}>
+              <Card className="p-4 h-full w-[308px] relative flex flex-col justify-between">
+                {/* Бейдж ХИТ */}
+                {product.isHit && (
+                  <Badge className="absolute top-3 left-3 border-1 border-orange-500 text-orange-500 bg-transparent">
+                    ХИТ
+                  </Badge>
+                )}
+                <div className="w-[248px] h-[202px]">
+                  <img
+                    src={product.image}
+                    alt={product.title}
+                    className=" object-contain mx-auto mb-3"
+                  />
+                </div>
+
+                <div>
+                  <span className="font-normal text-[13px] text-[#A8ADB2] inline-block mb-3">
+                    Артикул: XJ89YHGO
+                  </span>
+                  <h3 className="text-sm font-medium mb-3 line-clamp-2">
+                    {product.title}
+                  </h3>
+                </div>
+
+                {/* Цена */}
+                <div className="flex items-center">
+                  {product.oldPrice && (
+                    <span className="font-normal text-[15px] text-gray-400 line-through mr-2">
+                      {product.oldPrice.toLocaleString()} ₽
+                    </span>
+                  )}
+                  <span className="text-lg font-medium text-[20px] text-blue-900">
+                    {product.price.toLocaleString()} ₽
+                  </span>
+                  {product.discount && (
+                    <span className="inline-block rounded-[4px] text-white px-[5px]  py-[8px] ml-2 bg-[#1B9665] font-bold text-[11px]">
+                      -{product.discount}%
+                    </span>
+                  )}
+                </div>
+
+                {/* Кнопки */}
+                <div className="flex items-center gap-2">
+                  <Button className="flex-1 bg-blue-dark hover:bg-blue-500">
+                    <ShoppingCart className="w-4 h-4 mr-2" />
+                    Купить
+                  </Button>
+                  <Button variant="outline" size="icon">
+                    <Heart className="w-4 h-4" />
+                  </Button>
+                  <Button variant="outline" size="icon">
+                    <BarChart2 className="w-4 h-4" />
+                  </Button>
+                </div>
+              </Card>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </div>
     </section>
   );
 }
