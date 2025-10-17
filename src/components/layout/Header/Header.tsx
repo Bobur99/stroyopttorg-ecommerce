@@ -10,6 +10,8 @@ import CatalogMenu from "../../../pages/home/components/CatalogMenu/CatalogMenu"
 import { useState } from "react";
 import CatalogButton from "./CatalogButton";
 import SearchBar from "./SearchBar";
+import { useSelector } from "react-redux";
+import type { RootState } from "@/features/store";
 
 const menuItems = [
   { icon: PresentIcon, alt: "PresentIcon", label: "Все акции" },
@@ -21,6 +23,10 @@ const menuItems = [
 
 function Header() {
   const [isCatalogOpen, setIsCatalogOpen] = useState(false);
+  const favoritesCount = useSelector(
+    (state: RootState) => state.favorites.items.length
+  );
+  const cartCount = useSelector((state: RootState) => state.cart.items.length);
 
   return (
     <header>
@@ -48,9 +54,14 @@ function Header() {
                 >
                   <div className="relative">
                     <img src={item.icon} alt={item.alt} />
-                    {item.count !== undefined && item.count > 0 && (
+                    {item.label === "Избранное" && favoritesCount > 0 && (
                       <sup className="absolute -top-3 -right-3 bg-red-500 text-white text-[10px] font-semibold rounded-full w-5 h-5 flex items-center justify-center">
-                        {item.count}
+                        {favoritesCount}
+                      </sup>
+                    )}
+                    {item.label === "Корзина" && cartCount > 0 && (
+                      <sup className="absolute -top-3 -right-3 bg-red-500 text-white text-[10px] font-semibold rounded-full w-5 h-5 flex items-center justify-center">
+                        {cartCount}
                       </sup>
                     )}
                   </div>

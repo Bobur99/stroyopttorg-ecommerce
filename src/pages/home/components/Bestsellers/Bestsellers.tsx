@@ -14,6 +14,10 @@ import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import "@/pages/home/components/Bestsellers/Bestsellers.css";
+import { useDispatch, useSelector } from "react-redux";
+import type { RootState } from "@/features/store";
+import { toggleFavorite } from "@/features/favoritesSlice";
+import { addToCart, removeFromCart } from "@/features/cartSlice";
 
 const products: Product[] = [
   {
@@ -78,6 +82,18 @@ const products: Product[] = [
 
 export default function Bestsellers() {
   const [filter, setFilter] = useState("all");
+
+  const dispatch = useDispatch();
+  const favorites = useSelector((state: RootState) => state.favorites.items);
+  const cartItems = useSelector((state: RootState) => state.cart.items);
+
+  const handleCartClick = (product: Product) => {
+    if (cartItems.find((item) => item.id === product.id)) {
+      dispatch(removeFromCart(product.id));
+    } else {
+      dispatch(addToCart(product));
+    }
+  };
 
   const filteredProducts =
     filter === "all" ? products : products.filter((p) => p.category === filter);
@@ -261,12 +277,35 @@ export default function Bestsellers() {
 
                 {/* Кнопки */}
                 <div className="flex items-center gap-2">
-                  <Button className="flex-1 bg-blue-dark hover:bg-blue-500">
-                    <ShoppingCart className="w-4 h-4 mr-2" />
-                    Купить
+                  <Button
+                    className={`flex-1 border-1 transition-all duration-200
+    ${
+      cartItems.find((item) => item.id === product.id)
+        ? "border-blue-300 bg-white text-blue-500 hover:bg-blue-50"
+        : "bg-blue-dark text-white hover:bg-blue-500"
+    }`}
+                    onClick={() => handleCartClick(product)}
+                  >
+                    {!cartItems.find((item) => item.id === product.id) && (
+                      <ShoppingCart className="w-4 h-4 mr-2" />
+                    )}
+                    {cartItems.find((item) => item.id === product.id)
+                      ? "Добавлено"
+                      : "Купить"}
                   </Button>
-                  <Button variant="outline" size="icon">
-                    <Heart className="w-4 h-4" />
+
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    onClick={() => dispatch(toggleFavorite(product.id))}
+                  >
+                    <Heart
+                      className={`w-4 h-4 transition ${
+                        favorites.includes(product.id)
+                          ? "fill-red-500 text-red-500"
+                          : "text-gray-500"
+                      }`}
+                    />
                   </Button>
                   <Button variant="outline" size="icon">
                     <BarChart2 className="w-4 h-4" />
