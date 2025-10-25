@@ -123,11 +123,11 @@ function Home() {
         <Bestoffers />
       </div>
       <div
-        className="h-[566px]"
+        className=""
         style={{ backgroundImage: `url(${AboutCompanyImg})` }}
       >
         <div className="container py-[73px]">
-          <div className="about-company-content max-w-[830px] flex flex-col justify-between h-[420px]">
+          <div className="about-company-content max-w-[830px] flex flex-col justify-between h-[645px] md:h-[420px]">
             <h2 className="text-3xl font-bold text-[#2C333D]">
               О нашем магазине
             </h2>
@@ -137,7 +137,7 @@ function Home() {
               решать задачи и трудности, с которыми сталкиваются люди во время
               ремонта.
             </p>
-            <ul className="grid grid-cols-4 gap-[62px]">
+            <ul className="grid grid-cols-2 gap-5 md:grid-cols-4 md:gap-[62px] my-5 md:my-0">
               <li>
                 <span className="font-medium text-2xl text-[#117FE3]">
                   17 805,3 м²

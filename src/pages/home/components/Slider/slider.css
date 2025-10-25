@@ -24,8 +24,8 @@
   font-size: 18px;
   background: url("../../../../assets/images/SliderImg.jpg");
   display: flex;
-  align-items: center;
-  padding-left: 60px;
+  /* align-items: end; */
+  /* padding-left: 60px; */
 }
 
 .header-banner .swiper-slide img {

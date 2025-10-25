@@ -6,7 +6,9 @@ function Layout() {
   return (
     <div>
       <Header/>
+      <div className='mt-[250px] xl:mt-[190px]'>
       <Outlet/>
+      </div>
       <Footer/>
     </div>
   )

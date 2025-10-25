@@ -18,6 +18,7 @@ import { useDispatch, useSelector } from "react-redux";
 import type { RootState } from "@/features/store";
 import { toggleFavorite } from "@/features/favoritesSlice";
 import { addToCart, removeFromCart } from "@/features/cartSlice";
+import { addToCompare, removeFromCompare } from "@/features/compareSlice";
 
 const products: Product[] = [
   {
@@ -86,12 +87,21 @@ export default function Bestsellers() {
   const dispatch = useDispatch();
   const favorites = useSelector((state: RootState) => state.favorites.items);
   const cartItems = useSelector((state: RootState) => state.cart.items);
+  const compareItems = useSelector((state: RootState) => state.compare.items);
 
   const handleCartClick = (product: Product) => {
     if (cartItems.find((item) => item.id === product.id)) {
       dispatch(removeFromCart(product.id));
     } else {
       dispatch(addToCart(product));
+    }
+  };
+
+  const handleCompareClick = (product: Product) => {
+    if (compareItems.find((item) => item.id === product.id)) {
+      dispatch(removeFromCompare(product.id));
+    } else {
+      dispatch(addToCompare(product));
     }
   };
 
@@ -103,13 +113,15 @@ export default function Bestsellers() {
       <h2 className="text-3xl font-bold mb-6 text-[#2C333D]">Хиты продаж</h2>
 
       {/* Фильтры */}
-      <ToggleGroup
+      <div className="w-full overflow-x-auto">
+<ToggleGroup
         type="single"
         value={filter}
         onValueChange={(val) => setFilter(val || "all")}
-        className="flex flex-wrap gap-3 mb-8"
+        className="flex  gap-3 mb-8"
+        // className="flex md:flex-wrap flex-nowrap gap-3 mb-8 overflow-x-auto scrollbar-hide"
       >
-        <ToggleGroupItem
+         <ToggleGroupItem
           className="py-4 px-5 rounded-[6px] font-medium text-[14px] data-[state=on]:bg-blue-100 data-[state=on]:text-blue-dark data-[state=on]:border-blue-100 text-[#5B5B5C] hover:bg-blue-100 hover:text-blue-dark hover:border-blue-100 border-1 border-[#F2F4F5]"
           value="all"
         >
@@ -140,6 +152,7 @@ export default function Bestsellers() {
           Для сада
         </ToggleGroupItem>
       </ToggleGroup>
+      </div>
 
       {/* Товары */}
       {false && (
@@ -307,8 +320,21 @@ export default function Bestsellers() {
                       }`}
                     />
                   </Button>
-                  <Button variant="outline" size="icon">
+                  {/* <Button variant="outline" size="icon">
                     <BarChart2 className="w-4 h-4" />
+                  </Button> */}
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    onClick={() => handleCompareClick(product)}
+                  >
+                    <BarChart2
+                      className={`w-4 h-4 transition ${
+                        compareItems.find((item) => item.id === product.id)
+                          ? "fill-blue-500 text-blue-500"
+                          : "text-gray-500"
+                      }`}
+                    />
                   </Button>
                 </div>
               </Card>

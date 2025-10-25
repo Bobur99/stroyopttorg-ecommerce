@@ -26,10 +26,12 @@ function Slider() {
         modules={[Pagination, Navigation]}
         className="mySwiper"
       >
-        <SwiperSlide className="flex justify-start">
+        <SwiperSlide className="flex items-end md:items-center md:justify-start md:pl-[60px]">
           <SlideBanner />
         </SwiperSlide>
-        <SwiperSlide><SlideBanner /></SwiperSlide>
+        <SwiperSlide className="flex items-end  md:items-center md:justify-start md:pl-[60px]">
+          <SlideBanner />
+        </SwiperSlide>
       </Swiper>
       <button className="custom-next h-[30px] w-[30px] right-[-15px] md:h-[30px] md:w-[30px] md:right-[-15px] xl:h-[60px] xl:w-[60px] xl:right-[-35px]">
         <FiChevronRight className="text-[#2C333D] text-2xl" />

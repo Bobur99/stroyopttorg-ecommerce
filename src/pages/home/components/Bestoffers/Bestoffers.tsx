@@ -13,11 +13,12 @@ import type { Product } from "@/types/home";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
-import '@/pages/home/components/Bestoffers/Bestoffers.css'
+import "@/pages/home/components/Bestoffers/Bestoffers.css";
 import { useDispatch, useSelector } from "react-redux";
 import type { RootState } from "@/features/store";
-import { toggleFavorite } from "@/features/favoritesSlice";
 import { addToCart, removeFromCart } from "@/features/cartSlice";
+import { addToCompare, removeFromCompare } from "@/features/compareSlice";
+import { toggleFavorite } from "@/features/favoritesSlice";
 
 const products: Product[] = [
   {
@@ -83,21 +84,30 @@ const products: Product[] = [
     image: Adhesive,
     isHit: false,
     status: "",
-  }
+  },
 ];
 
 export default function Bestoffers() {
   const [filter, setFilter] = useState("all");
-  
+
   const dispatch = useDispatch();
   const favorites = useSelector((state: RootState) => state.favorites.items);
   const cartItems = useSelector((state: RootState) => state.cart.items);
+  const compareItems = useSelector((state: RootState) => state.compare.items);
 
   const handleCartClick = (product: Product) => {
     if (cartItems.find((item) => item.id === product.id)) {
       dispatch(removeFromCart(product.id));
     } else {
       dispatch(addToCart(product));
+    }
+  };
+
+  const handleCompareClick = (product: Product) => {
+    if (compareItems.find((item) => item.id === product.id)) {
+      dispatch(removeFromCompare(product.id));
+    } else {
+      dispatch(addToCompare(product));
     }
   };
 
@@ -111,43 +121,45 @@ export default function Bestoffers() {
       </h2>
 
       {/* Фильтры */}
-      <ToggleGroup
-        type="single"
-        value={filter}
-        onValueChange={(val) => setFilter(val || "all")}
-        className="flex flex-wrap gap-3 mb-8"
-      >
-        <ToggleGroupItem
-          className="py-4 px-5 rounded-[6px] font-medium text-[14px] data-[state=on]:bg-blue-100 data-[state=on]:text-blue-dark data-[state=on]:border-blue-100 text-[#5B5B5C] hover:bg-blue-100 hover:text-blue-dark hover:border-blue-100 border-1 border-[#F2F4F5]"
-          value="all"
+      <div className="overflow-x-auto">
+        <ToggleGroup
+          type="single"
+          value={filter}
+          onValueChange={(val) => setFilter(val || "all")}
+          className="flex gap-3 mb-8"
         >
-          Все товары
-        </ToggleGroupItem>
-        <ToggleGroupItem
-          className="py-4 px-5 rounded-[6px] font-medium text-[14px] data-[state=on]:bg-blue-100 data-[state=on]:text-blue-dark data-[state=on]:border-blue-100 text-[#5B5B5C] hover:bg-blue-100 hover:text-blue-dark hover:border-blue-100 border-1 border-[#F2F4F5]"
-          value="tools"
-        >
-          Инструменты
-        </ToggleGroupItem>
-        <ToggleGroupItem
-          className="py-4 px-5 rounded-[6px] font-medium text-[14px] data-[state=on]:bg-blue-100 data-[state=on]:text-blue-dark data-[state=on]:border-blue-100 text-[#5B5B5C] hover:bg-blue-100 hover:text-blue-dark hover:border-blue-100 border-1 border-[#F2F4F5]"
-          value="plumbing"
-        >
-          Сантехника
-        </ToggleGroupItem>
-        <ToggleGroupItem
-          className="py-4 px-5 rounded-[6px] font-medium text-[14px] data-[state=on]:bg-blue-100 data-[state=on]:text-blue-dark data-[state=on]:border-blue-100 text-[#5B5B5C] hover:bg-blue-100 hover:text-blue-dark hover:border-blue-100 border-1 border-[#F2F4F5]"
-          value="home"
-        >
-          Для дома
-        </ToggleGroupItem>
-        <ToggleGroupItem
-          className="py-4 px-5 rounded-[6px] font-medium text-[14px] data-[state=on]:bg-blue-100 data-[state=on]:text-blue-dark data-[state=on]:border-blue-100 text-[#5B5B5C] hover:bg-blue-100 hover:text-blue-dark hover:border-blue-100 border-1 border-[#F2F4F5]"
-          value="garden"
-        >
-          Для сада
-        </ToggleGroupItem>
-      </ToggleGroup>
+          <ToggleGroupItem
+            className="py-4 px-5 rounded-[6px] font-medium text-[14px] data-[state=on]:bg-blue-100 data-[state=on]:text-blue-dark data-[state=on]:border-blue-100 text-[#5B5B5C] hover:bg-blue-100 hover:text-blue-dark hover:border-blue-100 border-1 border-[#F2F4F5]"
+            value="all"
+          >
+            Все товары
+          </ToggleGroupItem>
+          <ToggleGroupItem
+            className="py-4 px-5 rounded-[6px] font-medium text-[14px] data-[state=on]:bg-blue-100 data-[state=on]:text-blue-dark data-[state=on]:border-blue-100 text-[#5B5B5C] hover:bg-blue-100 hover:text-blue-dark hover:border-blue-100 border-1 border-[#F2F4F5]"
+            value="tools"
+          >
+            Инструменты
+          </ToggleGroupItem>
+          <ToggleGroupItem
+            className="py-4 px-5 rounded-[6px] font-medium text-[14px] data-[state=on]:bg-blue-100 data-[state=on]:text-blue-dark data-[state=on]:border-blue-100 text-[#5B5B5C] hover:bg-blue-100 hover:text-blue-dark hover:border-blue-100 border-1 border-[#F2F4F5]"
+            value="plumbing"
+          >
+            Сантехника
+          </ToggleGroupItem>
+          <ToggleGroupItem
+            className="py-4 px-5 rounded-[6px] font-medium text-[14px] data-[state=on]:bg-blue-100 data-[state=on]:text-blue-dark data-[state=on]:border-blue-100 text-[#5B5B5C] hover:bg-blue-100 hover:text-blue-dark hover:border-blue-100 border-1 border-[#F2F4F5]"
+            value="home"
+          >
+            Для дома
+          </ToggleGroupItem>
+          <ToggleGroupItem
+            className="py-4 px-5 rounded-[6px] font-medium text-[14px] data-[state=on]:bg-blue-100 data-[state=on]:text-blue-dark data-[state=on]:border-blue-100 text-[#5B5B5C] hover:bg-blue-100 hover:text-blue-dark hover:border-blue-100 border-1 border-[#F2F4F5]"
+            value="garden"
+          >
+            Для сада
+          </ToggleGroupItem>
+        </ToggleGroup>
+      </div>
 
       {false && (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-5">
@@ -252,9 +264,7 @@ export default function Bestoffers() {
         >
           {filteredProducts.map((product) => (
             <SwiperSlide key={product.id}>
-              <Card
-                className="p-4 h-full w-[308px] relative flex flex-col justify-between"
-              >
+              <Card className="p-4 h-full w-[308px] relative flex flex-col justify-between">
                 {/* Бейдж ХИТ */}
                 {product.isHit && (
                   <Badge className="absolute top-3 left-3 border-1 border-orange-500 text-orange-500 bg-transparent">
@@ -275,10 +285,10 @@ export default function Bestoffers() {
 
                 <div className="w-[248px] h-[202px]">
                   <img
-                  src={product.image}
-                  alt={product.title}
-                  className="object-contain mx-auto mb-3"
-                />
+                    src={product.image}
+                    alt={product.title}
+                    className="object-contain mx-auto mb-3"
+                  />
                 </div>
 
                 <div>
@@ -339,8 +349,22 @@ export default function Bestoffers() {
                       }`}
                     />
                   </Button>
-                  <Button variant="outline" size="icon">
+                  {/* <Button variant="outline" size="icon">
                     <BarChart2 className="w-4 h-4" />
+                  </Button> */}
+
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    onClick={() => handleCompareClick(product)}
+                  >
+                    <BarChart2
+                      className={`w-4 h-4 transition ${
+                        compareItems.find((item) => item.id === product.id)
+                          ? "fill-blue-500 text-blue-500"
+                          : "text-gray-500"
+                      }`}
+                    />
                   </Button>
                 </div>
               </Card>
