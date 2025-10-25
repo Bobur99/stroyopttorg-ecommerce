@@ -111,11 +111,11 @@ function CatalogMenu({ isOpen, onClose }: CatalogMenuProps) {
   }, [isOpen]);
 
   return (
-    <div>
+    <>
       <div
         onMouseLeave={onClose}
         className={`md:flex hidden absolute z-55 left-0 right-0 bg-[#F9FAFB] shadow-xl p-6 
-    transform transition-transform duration-300 ease-out
+    transform transition-transform duration-300 ease-out w-full
     ${isOpen ? "opacity-100 pointer-events-auto" : " opacity-0 pointer-events-none"}
   `}
       >
@@ -312,7 +312,7 @@ function CatalogMenu({ isOpen, onClose }: CatalogMenuProps) {
           onClick={onClose}
         ></div>
       </div>
-    </div>
+    </>
   );
 }
 

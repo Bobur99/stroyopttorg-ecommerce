@@ -29,10 +29,10 @@ export default function BrandsSlider() {
   return (
     <div className="brandSwipper relative">
       {/* Кнопки навигации */}
-      <div className="brands-prev">
+      <div className="brands-prev h-[30px] w-[30px] left-[-15px] md:h-[30px] md:w-[30px] md:left-[-15px] xl:h-[40px] xl:w-[40px] xl:left-[-20px]">
         <FiChevronLeft className="text-[#2C333D] text-2xl" />
       </div>
-      <div className="brands-next">
+      <div className="brands-next h-[30px] w-[30px] right-[-15px] md:h-[30px] md:w-[30px] md:right-[-15px] xl:h-[40px] xl:w-[40px] xl:right-[-20px]">
         <FiChevronRight className="text-[#2C333D] text-2xl" />
       </div>
 

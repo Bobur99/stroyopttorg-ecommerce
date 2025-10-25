@@ -1,0 +1,14 @@
+.aboutPage-banner{
+    background: url('../../assets/images/aboutPage-banner.png');
+    background-repeat: no-repeat;
+    background-position: right center;
+    background-color: #F9FAFB;
+}
+
+.aboutPage-banner--content p{
+    font-weight: 400;
+    font-size: 15px;
+    color: #2C333D;
+    margin-bottom: 20px;
+}
+
