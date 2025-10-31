@@ -28,7 +28,7 @@ function NavbarTop() {
   }, [menuOpen]);
 
   return (
-    <div className="border-b border-gray-300 py-2.5">
+    <div className="border-b border-gray-300 py-2.5 ">
       <div className="container flex justify-between items-center">
         <button
           className="xl:hidden p-2 relative"

@@ -10,8 +10,9 @@
 }
 
 .brandSwipper .mySwiper .swiper-wrapper{
-  max-height: 80px;
-  /* width: 100%;  */
+  height: 80px;
+  position: relative;
+  overflow: visible;
 }
 
 .brandSwipper .mySwiper .swiper-slide {
@@ -38,19 +39,22 @@
   transform: translateY(-50%);
   background: white;
   border-radius: 50%;
-  width: 40px;
-  height: 40px;
+  /* width: 40px;
+  height: 40px; */
   display: flex;
   justify-content: center;
   align-items: center;
+  box-shadow: 0 4px 25px 0 rgba(0, 0, 0, 0.05);
   cursor: pointer;
   z-index: 30;
 }
 
 .brandSwipper .brands-next {
-  right: -25px;
+  /* right: -25px; */
+  /* right: 0; */
 }
 
 .brandSwipper .brands-prev {
-  left: -25px;
+  /* left: -25px; */
+  /* left: 0; */
 }
