@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
@@ -19,7 +21,7 @@
 
 @layer base {
   body {
-    @apply bg-white min-w-[610px];
+    @apply bg-white ;
   }
 
   .container {
