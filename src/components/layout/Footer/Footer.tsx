@@ -10,12 +10,7 @@ import {
   PaymentSvg6,
 } from "@/components/icons/icons";
 import DevLogo from "@/assets/images/dev_logo.svg";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 function Footer() {
   return (

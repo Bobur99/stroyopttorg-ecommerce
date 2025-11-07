@@ -110,12 +110,12 @@ function About() {
                 лучше!
               </p>
 
-              <p>
+              <p className="md:w-[55%] xl:w-[100%] ">
                 Все товары, представленные на сайте, гарантированно есть в
                 наличии.
               </p>
 
-              <p>
+              <p className="md:w-[55%] xl:w-[100%]">
                 Помимо материалов, мы предлагаем своим клиентам самый большой
                 набор услуг, которые позволяют значительно упростить процесс
                 строительства и ремонта и сделать его легким и комфортным.
@@ -153,7 +153,7 @@ function About() {
               key={i}
               className="relative max-w-[790px] w-full h-full mt-10 flex flex-col"
             >
-              <div className="border border-[#E5E7EB] rounded-md p-6 bg-white">
+              <div className="xl:h-[242px] border border-[#E5E7EB] rounded-md p-6 bg-white">
                 <p className="text-[#2C333D] mb-4 font-medium text-[20px]">
                   {item.description}
                 </p>
@@ -182,41 +182,24 @@ function About() {
             </div>
           ))}
 
-          <div className="relative max-w-[790px] w-full h-auto mt-10">
-            <div className="border border-[#E5E7EB] rounded-md p-6 bg-white">
-              <p className="text-[#2C333D] mb-4 font-medium text-[20px]">
-                Компания ООО «Стройоптторг» была зарегистрирована в реестре и
-                получила свидетельство о регистрации 1 октября 2003 года.
-              </p>
+          <div className="relative w-full  mt-10">
+            <div className="watermark max-w-[790px] w-full xl:h-[242px] border border-[#E5E7EB] rounded-md p-6 bg-white flex justify-center">
+             <div className="">
+              <h5 className="text-center font-medium text-[28px] leading-[26px] text-[#186FD4] mb-5">Сегодня</h5>
+              <div className="flex justify-between gap-4 mb-6">
+                <div><span className="font-bold text-[24px] text-[#186FD4]">17 805,3 м²</span> <p className="text-[15px] text-[#2C333D]">- торговых и складских помещений</p></div>
+                <div><span className="font-bold text-[24px] text-[#186FD4]">50 000+</span> <p className="text-[15px] text-[#2C333D]">- наименований товаров</p></div>
+              </div>
 
-              <ul className="space-y-2">
-                <li className="text-[#1F2937] flex items-start gap-2">
-                  <span className="text-red-500 text-[20px] leading-none">
-                    •
-                  </span>
-                  Общая площадь земельного участка составляла{" "}
-                  <strong>10 000 м²</strong>.
-                </li>
-                <li className="text-[#1F2937] flex items-start gap-2">
-                  <span className="text-red-500 text-[20px] leading-none">
-                    •
-                  </span>
-                  Площадь складских помещений <strong>850 м²</strong>.
-                </li>
-                <li className="text-[#1F2937] flex items-start gap-2">
-                  <span className="text-red-500 text-[20px] leading-none">
-                    •
-                  </span>
-                  Численность сотрудников <strong>10 человек</strong>.
-                </li>
-              </ul>
+               <div className="flex justify-between gap-4">
+                <div><span className="font-bold text-[24px] text-[#186FD4]">2 500+</span> <p className="text-[15px] text-[#2C333D]">- постоянных клиентов</p></div>
+                <div><span className="font-bold text-[24px] text-[#186FD4]">440</span> <p className="text-[15px] text-[#2C333D]">- опытных сотрудников</p></div>
+              </div>
+             </div>
+
             </div>
-
-            {/* Год поверх рамки */}
-            <span className="absolute -top-4 left-6 bg-white px-2 text-[#2563EB] text-[24px] font-semibold">
-              2003
-            </span>
           </div>
+          
         </div>
       </div>
 

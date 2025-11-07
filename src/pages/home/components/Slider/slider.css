@@ -24,6 +24,7 @@
   font-size: 18px;
   background: url("../../../../assets/images/SliderImg.jpg");
   display: flex;
+  background-position: 70%;
   /* align-items: end; */
   /* padding-left: 60px; */
 }
@@ -80,4 +81,16 @@
 .header-banner .custom-prev {
   /* left: -35px; */
   /* left: 0; */
+}
+
+@media (max-width:1024px){
+  .header-banner .swiper-slide {
+    background-position: 60%;
+  }
+}
+
+@media (max-width:768px){
+  .header-banner .swiper-slide {
+    background-position: 65%;
+  }
 }

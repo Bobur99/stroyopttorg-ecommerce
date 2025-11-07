@@ -42,8 +42,6 @@ function Header() {
     });
   }, []);
 
-  console.log(window.pageYOffset);
-
   return (
     <header className="fixed top-0 left-0 w-full z-999 bg-white">
       <div className={`${scaleY ? "block" : "hidden"}`}>

@@ -1,7 +1,7 @@
 import * as React from "react"
 import * as AccordionPrimitive from "@radix-ui/react-accordion"
 // import { ChevronDownIcon } from "lucide-react"
-import { Plus } from "lucide-react"
+import { ChevronDown } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 function Accordion({
@@ -39,7 +39,7 @@ function AccordionTrigger({
         {...props}
       >
         {children}
-        <Plus className=" text-[30px] transition-transform duration-200 text-[#186FD4]"  />
+        <ChevronDown className=" text-[30px] transition-transform duration-200"  />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   )

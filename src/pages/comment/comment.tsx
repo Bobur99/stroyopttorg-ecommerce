@@ -141,7 +141,7 @@ export default function Comment() {
                 </BreadcrumbList>
             </Breadcrumb>
 
-            <h1 className="font-bold text-[32px] sm:text-[30px] font-bold  md:text-[48px] leading-[54px] text-[#2C333D] my-[20px]">
+            <h1 className="font-bold text-[32px] sm:text-[30px] md:text-[48px] leading-[54px] text-[#2C333D] my-[20px]">
                 Вопрос-ответ
             </h1>
 

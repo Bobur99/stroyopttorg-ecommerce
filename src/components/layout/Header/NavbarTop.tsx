@@ -13,8 +13,8 @@ function NavbarTop() {
     { page: "Оплата", to: "/" },
     { page: "Доставка", to: "/" },
     { page: "Возврат", to: "/" },
-    { page: "Отзывы", to: "/comment" },
-    { page: "Вопрос-ответ", to: "/" },
+    { page: "Отзывы", to: "/" },
+    { page: "Вопрос-ответ", to: "/comment" },
     { page: "Новости", to: "/" },
     { page: "Контакты", to: "/" },
   ];
