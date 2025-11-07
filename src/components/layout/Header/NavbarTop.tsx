@@ -13,10 +13,10 @@ function NavbarTop() {
     { page: "Оплата", to: "/" },
     { page: "Доставка", to: "/" },
     { page: "Возврат", to: "/" },
-    { page: "Отзывы", to: "/" },
-    { page: "Вопрос-ответ", to: "/comment" },
+    { page: "Отзывы", to: "/comment" },
+    { page: "Вопрос-ответ", to: "/answer" },
     { page: "Новости", to: "/" },
-    { page: "Контакты", to: "/" },
+    { page: "Контакты", to: "/contacts" },
   ];
 
   useEffect(() => {
