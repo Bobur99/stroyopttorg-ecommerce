@@ -70,7 +70,7 @@ const products: Product[] = [
     isHit: true,
   },
   {
-    id: 5,
+    id: 6,
     category: "home",
     title: "Клей для напольных покрытий Porret",
     price: 12789,
@@ -114,44 +114,44 @@ export default function Bestsellers() {
 
       {/* Фильтры */}
       <div className="w-full overflow-x-auto">
-<ToggleGroup
-        type="single"
-        value={filter}
-        onValueChange={(val) => setFilter(val || "all")}
-        className="flex  gap-3 mb-8"
-        // className="flex md:flex-wrap flex-nowrap gap-3 mb-8 overflow-x-auto scrollbar-hide"
-      >
-         <ToggleGroupItem
-          className="py-4 px-5 rounded-[6px] font-medium text-[14px] data-[state=on]:bg-blue-100 data-[state=on]:text-blue-dark data-[state=on]:border-blue-100 text-[#5B5B5C] hover:bg-blue-100 hover:text-blue-dark hover:border-blue-100 border-1 border-[#F2F4F5]"
-          value="all"
+        <ToggleGroup
+          type="single"
+          value={filter}
+          onValueChange={(val) => setFilter(val || "all")}
+          className="flex  gap-3 mb-8"
+          // className="flex md:flex-wrap flex-nowrap gap-3 mb-8 overflow-x-auto scrollbar-hide"
         >
-          Все товары
-        </ToggleGroupItem>
-        <ToggleGroupItem
-          className="py-4 px-5 rounded-[6px] font-medium text-[14px] data-[state=on]:bg-blue-100 data-[state=on]:text-blue-dark data-[state=on]:border-blue-100 text-[#5B5B5C] hover:bg-blue-100 hover:text-blue-dark hover:border-blue-100 border-1 border-[#F2F4F5]"
-          value="tools"
-        >
-          Инструменты
-        </ToggleGroupItem>
-        <ToggleGroupItem
-          className="py-4 px-5 rounded-[6px] font-medium text-[14px] data-[state=on]:bg-blue-100 data-[state=on]:text-blue-dark data-[state=on]:border-blue-100 text-[#5B5B5C] hover:bg-blue-100 hover:text-blue-dark hover:border-blue-100 border-1 border-[#F2F4F5]"
-          value="plumbing"
-        >
-          Сантехника
-        </ToggleGroupItem>
-        <ToggleGroupItem
-          className="py-4 px-5 rounded-[6px] font-medium text-[14px] data-[state=on]:bg-blue-100 data-[state=on]:text-blue-dark data-[state=on]:border-blue-100 text-[#5B5B5C] hover:bg-blue-100 hover:text-blue-dark hover:border-blue-100 border-1 border-[#F2F4F5]"
-          value="home"
-        >
-          Для дома
-        </ToggleGroupItem>
-        <ToggleGroupItem
-          className="py-4 px-5 rounded-[6px] font-medium text-[14px] data-[state=on]:bg-blue-100 data-[state=on]:text-blue-dark data-[state=on]:border-blue-100 text-[#5B5B5C] hover:bg-blue-100 hover:text-blue-dark hover:border-blue-100 border-1 border-[#F2F4F5]"
-          value="garden"
-        >
-          Для сада
-        </ToggleGroupItem>
-      </ToggleGroup>
+          <ToggleGroupItem
+            className="py-4 px-5 rounded-[6px] font-medium text-[14px] data-[state=on]:bg-blue-100 data-[state=on]:text-blue-dark data-[state=on]:border-blue-100 text-[#5B5B5C] hover:bg-blue-100 hover:text-blue-dark hover:border-blue-100 border-1 border-[#F2F4F5]"
+            value="all"
+          >
+            Все товары
+          </ToggleGroupItem>
+          <ToggleGroupItem
+            className="py-4 px-5 rounded-[6px] font-medium text-[14px] data-[state=on]:bg-blue-100 data-[state=on]:text-blue-dark data-[state=on]:border-blue-100 text-[#5B5B5C] hover:bg-blue-100 hover:text-blue-dark hover:border-blue-100 border-1 border-[#F2F4F5]"
+            value="tools"
+          >
+            Инструменты
+          </ToggleGroupItem>
+          <ToggleGroupItem
+            className="py-4 px-5 rounded-[6px] font-medium text-[14px] data-[state=on]:bg-blue-100 data-[state=on]:text-blue-dark data-[state=on]:border-blue-100 text-[#5B5B5C] hover:bg-blue-100 hover:text-blue-dark hover:border-blue-100 border-1 border-[#F2F4F5]"
+            value="plumbing"
+          >
+            Сантехника
+          </ToggleGroupItem>
+          <ToggleGroupItem
+            className="py-4 px-5 rounded-[6px] font-medium text-[14px] data-[state=on]:bg-blue-100 data-[state=on]:text-blue-dark data-[state=on]:border-blue-100 text-[#5B5B5C] hover:bg-blue-100 hover:text-blue-dark hover:border-blue-100 border-1 border-[#F2F4F5]"
+            value="home"
+          >
+            Для дома
+          </ToggleGroupItem>
+          <ToggleGroupItem
+            className="py-4 px-5 rounded-[6px] font-medium text-[14px] data-[state=on]:bg-blue-100 data-[state=on]:text-blue-dark data-[state=on]:border-blue-100 text-[#5B5B5C] hover:bg-blue-100 hover:text-blue-dark hover:border-blue-100 border-1 border-[#F2F4F5]"
+            value="garden"
+          >
+            Для сада
+          </ToggleGroupItem>
+        </ToggleGroup>
       </div>
 
       {/* Товары */}

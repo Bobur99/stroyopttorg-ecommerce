@@ -25,6 +25,7 @@ import LastNews from "./components/LastNews/LastNews";
 import type { CatalogItem, DiscountItem } from "@/types/home";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { FreeMode } from "swiper/modules";
+import Bestoffers from "./components/Bestoffers/Bestoffers";
 
 const infoBlockOptions = [
   { icon: PaymentCardIcon, text: "Оплата любым удобным способом" },
@@ -118,6 +119,9 @@ function Home() {
           <BrandsSlider />
         </div>
       </div>
+      <div className="container">
+          <Bestoffers />
+        </div>
       <div
         className=""
         style={{ backgroundImage: `url(${AboutCompanyImg})` }}
